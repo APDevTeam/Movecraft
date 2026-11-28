@@ -326,10 +326,13 @@ public class Movecraft extends JavaPlugin {
             e.printStackTrace();
             return null;
         }
-        var worlds = getServer().getWorlds();
-        if(worlds.isEmpty())
-            return null;
-        return new File(worlds.get(0).getWorldFolder(), "datapacks");
+
+        for (var world : getServer().getWorlds()) {
+            File datapackDirectory = new File(world.getWorldFolder(), "datapacks");
+            if (datapackDirectory.exists())
+                return datapackDirectory;
+        }
+        return null;
     }
 
     private boolean isDatapackEnabled() {
