@@ -18,6 +18,7 @@ dependencies {
     runtimeOnly(project(":movecraft-v26_1_2"))
     runtimeOnly(project(":movecraft-v26_2"))
     runtimeOnly(project(":movecraft-v26_3"))
+    runtimeOnly(project(":movecraft-v26_4"))
     implementation(project(":movecraft-api"))
     compileOnly("org.yaml:snakeyaml:2.0")
 }
@@ -39,6 +40,7 @@ tasks.shadowJar {
         include(project(":movecraft-v26_1_2"))
         include(project(":movecraft-v26_2"))
         include(project(":movecraft-v26_3"))
+        include(project(":movecraft-v26_4"))
     }
 
     manifest.attributes(
@@ -86,7 +88,7 @@ hangarPublish {
         platforms {
             register(io.papermc.hangarpublishplugin.model.Platforms.PAPER) {
                 jar.set(tasks.shadowJar.flatMap { it.archiveFile })
-                platformVersions.set(listOf("1.20.6", "1.21.1", "1.21.4", "1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3"))
+                platformVersions.set(listOf("1.20.6", "1.21.1", "1.21.4", "1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1.2", "26.2", "26.3", "26.4"))
             }
         }
     }
