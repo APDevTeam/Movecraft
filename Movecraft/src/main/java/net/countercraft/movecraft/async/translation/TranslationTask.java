@@ -205,6 +205,8 @@ public class TranslationTask extends AsyncTask {
                     fail(String.format(I18nSupport.getInternationalisedString(
                                     "Translation - Failed Craft is obstructed") + " @ %d,%d,%d,%s",
                             newLocation.getX(), newLocation.getY(), newLocation.getZ(), testMaterial));
+                    collisionBox.add(newLocation);
+                    Bukkit.getServer().getPluginManager().callEvent(new CraftCollisionEvent(craft, collisionBox, world));
                     return;
                 }
                 collisionBox.add(newLocation);
