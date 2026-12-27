@@ -1,4 +1,4 @@
-package net.countercraft.movecraft.compat.v26_4;
+package net.countercraft.movecraft.compat.v26_4_1;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

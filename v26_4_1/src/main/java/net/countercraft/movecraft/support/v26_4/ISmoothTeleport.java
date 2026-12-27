@@ -1,4 +1,4 @@
-package net.countercraft.movecraft.support.v26_4;
+package net.countercraft.movecraft.support.v26_4_1;
 
 import io.papermc.paper.entity.TeleportFlag;
 import net.countercraft.movecraft.SmoothTeleport;
