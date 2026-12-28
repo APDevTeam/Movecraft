@@ -200,9 +200,9 @@ public class MathUtils {
         return Math.abs(location.getX()) < 29999984 &&
                 Math.abs(location.getZ()) < 29999984 &&
                 location.getX() >= minX &&
-                location.getX() <= maxX &&
+                location.getX() < maxX &&
                 location.getZ() >= minZ &&
-                location.getZ() <= maxZ;
+                location.getZ() < maxZ;
     }
 
     @NotNull
