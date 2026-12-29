@@ -191,12 +191,12 @@ public class MathUtils {
     @Contract(pure = true)
     public static boolean withinWorldBorder(@NotNull World world, @NotNull MovecraftLocation location) {
         WorldBorder border = world.getWorldBorder();
-        int radius = (int) (border.getSize() / 2.0);
+        double radius = border.getSize() / 2.0;
         //The visible border will always end at 29,999,984 blocks, despite being larger
-        int minX = border.getCenter().getBlockX() - radius;
-        int maxX = border.getCenter().getBlockX() + radius;
-        int minZ = border.getCenter().getBlockZ() - radius;
-        int maxZ = border.getCenter().getBlockZ() + radius;
+        double minX = border.getCenter().getX() - radius;
+        double maxX = border.getCenter().getX() + radius;
+        double minZ = border.getCenter().getZ() - radius;
+        double maxZ = border.getCenter().getZ() + radius;
         return Math.abs(location.getX()) < 29999984 &&
                 Math.abs(location.getZ()) < 29999984 &&
                 location.getX() >= minX &&
